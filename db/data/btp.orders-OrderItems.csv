@@ -1,0 +1,6 @@
+ID;order_ID;itemNumber;itemType_code;status_code;repository;sourceBranch;targetBranch;transportPackage;targetSystem;accessScope;reviewScope
+a1000000-0000-4000-8000-000000000010;7f3c2a10-5b1e-4c8a-9d2e-1a2b3c4d5e01;10;MERGE;SUBMITTED;btp-orders;feature/quality-move;main;;;;
+a1000000-0000-4000-8000-000000000020;7f3c2a10-5b1e-4c8a-9d2e-1a2b3c4d5e01;20;TR_GENERATION;SUBMITTED;;;;ZBTP_ORDERS;QAS;;
+a1000000-0000-4000-8000-000000000030;7f3c2a10-5b1e-4c8a-9d2e-1a2b3c4d5e01;30;TR_GENERATION;SUBMITTED;;;;ZBTP_WORKZONE;QAS;;
+b2000000-0000-4000-8000-000000000010;7f3c2a10-5b1e-4c8a-9d2e-1a2b3c4d5e02;10;GET_ACCESS;SUBMITTED;;;;;;Developer role on BTP subaccount A2R-DEV;
+b2000000-0000-4000-8000-000000000020;7f3c2a10-5b1e-4c8a-9d2e-1a2b3c4d5e02;20;REVIEW;SUBMITTED;;;;;;;Code review of Manage Credit Limit Request extension

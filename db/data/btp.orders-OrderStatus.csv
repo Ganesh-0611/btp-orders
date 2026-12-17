@@ -1,0 +1,7 @@
+code;name;criticality
+DRAFT;Draft;0
+SUBMITTED;Submitted;5
+CORRECTION;Correction;1
+PARTIAL;Partially Processed;2
+COMPLETED;Completed;3
+WITHDRAWN;Withdrawn;0

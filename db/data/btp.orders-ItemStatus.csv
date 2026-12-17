@@ -1,0 +1,6 @@
+code;name;criticality
+NEW;New;0
+SUBMITTED;Submitted;5
+DELIVERED;Delivered;3
+REJECTED;Rejected;1
+WITHDRAWN;Withdrawn;0

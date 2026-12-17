@@ -1,0 +1,5 @@
+code;name
+INCOMPLETE;Required details incomplete
+DUPLICATE;Duplicate request
+NOT_ALLOWED;Not allowed for this stream
+OTHER;Other
