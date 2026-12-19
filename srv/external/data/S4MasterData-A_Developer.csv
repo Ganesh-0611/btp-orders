@@ -1,0 +1,6 @@
+DeveloperCode;FullName;EmailAddress;LoginUser;IsBlocked
+AJAY;Ajay Kumar;ajay@example.com;ajay;false
+PRIYA;Priya Sharma;priya@example.com;priya;false
+RAVI;Ravi Teja;ravi@example.com;ravi;false
+SNEHA;Sneha Rao;sneha@example.com;sneha;false
+OLDDEV;Former Developer;old@example.com;olddev;true

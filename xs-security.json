@@ -1,0 +1,47 @@
+{
+  "scopes": [
+    {
+      "name": "$XSAPPNAME.Administrator",
+      "description": "Administrator"
+    },
+    {
+      "name": "$XSAPPNAME.Developer",
+      "description": "Developer"
+    }
+  ],
+  "attributes": [],
+  "role-templates": [
+    {
+      "name": "Administrator",
+      "description": "generated",
+      "scope-references": [
+        "$XSAPPNAME.Administrator"
+      ],
+      "attribute-references": []
+    },
+    {
+      "name": "Developer",
+      "description": "generated",
+      "scope-references": [
+        "$XSAPPNAME.Developer"
+      ],
+      "attribute-references": []
+    }
+  ],
+  "role-collections": [
+    {
+      "name": "BTPOrders_Developer",
+      "description": "Raise and track BTP orders",
+      "role-template-references": [
+        "$XSAPPNAME.Developer"
+      ]
+    },
+    {
+      "name": "BTPOrders_Administrator",
+      "description": "Process BTP orders and deliveries",
+      "role-template-references": [
+        "$XSAPPNAME.Administrator"
+      ]
+    }
+  ]
+}

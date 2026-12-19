@@ -1,15 +1,84 @@
 {
   "name": "btp-orders",
   "version": "1.0.0",
+  "description": "BTP Orders: request-to-delivery platform on SAP CAP with Fiori Elements and AI",
   "type": "module",
+  "private": true,
   "dependencies": {
-    "@sap/cds": "^10"
+    "@cap-js/hana": "^3",
+    "@langchain/core": "^1",
+    "@langchain/langgraph": "^1.8.1",
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "@sap/cds": "^10",
+    "@sap/xssec": "^4",
+    "zod": "^4"
   },
   "devDependencies": {
-    "@cap-js/sqlite": "^3"
+    "@cap-js/cds-test": "^1",
+    "@cap-js/sqlite": "^3",
+    "@sap/cds-dk": "^10"
   },
   "scripts": {
-    "start": "cds-serve"
+    "start": "cds-serve",
+    "watch": "cds watch",
+    "test": "node --test --test-concurrency=1 test/*.test.js",
+    "mcp": "node mcp/server.js"
   },
-  "private": true
+  "cds": {
+    "requires": {
+      "S4MasterData": {
+        "kind": "odata",
+        "model": "srv/external/S4MasterData"
+      },
+      "auth": {
+        "kind": "mocked",
+        "users": {
+          "ajay": {
+            "password": "ajay",
+            "roles": [
+              "Developer"
+            ]
+          },
+          "priya": {
+            "password": "priya",
+            "roles": [
+              "Developer"
+            ]
+          },
+          "ravi": {
+            "password": "ravi",
+            "roles": [
+              "Developer"
+            ]
+          },
+          "admin": {
+            "password": "admin",
+            "roles": [
+              "Administrator"
+            ]
+          },
+          "kumar": {
+            "password": "kumar",
+            "roles": [
+              "Administrator"
+            ]
+          }
+        }
+      },
+      "[production]": {
+        "auth": {
+          "kind": "xsuaa"
+        },
+        "S4MasterData": {
+          "credentials": {
+            "destination": "S4MasterData",
+            "path": "/odata/v4/s4-master-data"
+          }
+        }
+      }
+    },
+    "ai": {
+      "provider": "auto"
+    }
+  }
 }

@@ -1,0 +1,5 @@
+StreamCode;StreamName;IsActive
+C2C;Concept to Cash;true
+R2D;Record to Deliver;true
+A2R;Account to Report;true
+S2P;Source to Pay;true
