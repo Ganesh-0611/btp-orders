@@ -84,7 +84,7 @@ server.registerTool('draft_order', {
   description: 'Creates an order in status Draft (not submitted) for the configured developer from a plain-English request.',
   inputSchema: { text: z.string().min(10).describe('What the developer needs, e.g. "merge feature/x into main in repo y and a TR to QAS"') }
 }, async ({ text }) => {
-  const o = await odata('orders/draftOrderFromText', { user: DEV, method: 'POST', body: { text } })
+  const o = await odata('orders/Orders/DeveloperService.draftOrderFromText', { user: DEV, method: 'POST', body: { text } })
   return asText({ orderNumber: o.orderNumber, status: o.status_code, items: o.itemCount, note: 'Draft created. The developer reviews, completes details and submits it in Manage BTP Orders.' })
 })
 

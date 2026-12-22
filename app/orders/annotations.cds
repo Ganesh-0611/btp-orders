@@ -28,7 +28,7 @@ annotate service.Orders with @(
   UI.LineItem           : [
     {
       $Type : 'UI.DataFieldForAction',
-      Action: 'DeveloperService.EntityContainer/draftOrderFromText',
+      Action: 'DeveloperService.draftOrderFromText',
       Label : 'Draft with AI'
     },
     {Value: orderNumber},
@@ -188,6 +188,6 @@ annotate service.Deliveries with @(UI.LineItem: [
   {Value: status}
 ]);
 
-annotate service.draftOrderFromText with (
-  text @title: 'Describe your request' @UI.MultiLineText
-);
+annotate service.Orders actions {
+  draftOrderFromText(text @title: 'Describe your request'  @UI.MultiLineText)
+};

@@ -115,7 +115,7 @@ describe('Administrator: reject, deliver, correct, complete', () => {
 
 describe('AI and integration', () => {
   it('drafts an order from plain English (rules mode, no API key)', async () => {
-    const { data } = await POST('/odata/v4/orders/draftOrderFromText', { text: 'Urgent: merge feature/x into main in repo demo for stream C2C' }, as('ajay'))
+    const { data } = await POST('/odata/v4/orders/Orders/DeveloperService.draftOrderFromText', { text: 'Urgent: merge feature/x into main in repo demo for stream C2C' }, as('ajay'))
     assert.equal(data.status_code, 'DRAFT')
     assert.equal(data.orderType_code, 'EMG')
   })

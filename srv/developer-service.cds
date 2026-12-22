@@ -27,6 +27,11 @@ service DeveloperService {
       @Core.OperationAvailable: {$edmJson: {$And: [{$Path: 'in/canWithdraw'}, {$Path: 'in/IsActiveEntity'}]}}
       @Common.SideEffects     : {TargetEntities: ['in/items']}
       action withdraw() returns Orders;
+
+      /** AI: turn a plain-English request into a saved order in status Draft */
+      @cds.odata.bindingparameter.collection
+      @Common.SideEffects: {TargetEntities: ['/DeveloperService.EntityContainer/Orders']}
+      action draftOrderFromText(text : String(2000)) returns Orders;
     };
 
 
@@ -50,9 +55,6 @@ service DeveloperService {
   @readonly entity OrderStatus   as projection on db.OrderStatus;
   @readonly entity ItemStatus    as projection on db.ItemStatus;
   @readonly entity RejectionReasons as projection on db.RejectionReasons;
-
-  /** AI: turn a plain-English request into a saved order in status Draft */
-  action draftOrderFromText(text : String(2000)) returns Orders;
 }
 
 // Fields maintained only by the backend: the UI may read but never write them

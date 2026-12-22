@@ -43,7 +43,10 @@ service AdminService {
     order : redirected to Orders
   } actions {
     @Core.OperationAvailable: {$edmJson: {$Eq: [{$Path: 'in/status_code'}, 'SUBMITTED']}}
-    @Common.SideEffects     : {TargetEntities: ['in/order']}
+    @Common.SideEffects     : {
+      TargetProperties: ['in/status_code', 'in/rejectionReason_code', 'in/rejectionComment', 'in/rejectedAt'],
+      TargetEntities  : ['in/order', '/AdminService.EntityContainer/Worklist']
+    }
     action rejectItem(
       @mandatory  @Common.ValueListWithFixedValues
       @Common.ValueList: {CollectionPath: 'RejectionReasons', Parameters: [{
@@ -56,7 +59,10 @@ service AdminService {
     )                        returns OrderItems;
 
     @Core.OperationAvailable: {$edmJson: {$Eq: [{$Path: 'in/aiRecommendation'}, 'REJECT']}}
-    @Common.SideEffects     : {TargetEntities: ['in/order']}
+    @Common.SideEffects     : {
+      TargetProperties: ['in/status_code', 'in/rejectionReason_code', 'in/rejectionComment', 'in/rejectedAt'],
+      TargetEntities  : ['in/order', '/AdminService.EntityContainer/Worklist']
+    }
     action acceptAiRejection() returns OrderItems;
   };
 

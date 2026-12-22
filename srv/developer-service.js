@@ -153,7 +153,7 @@ export default class DeveloperService extends cds.ApplicationService {
 
     // ───────────── AI ─────────────
 
-    this.on('draftOrderFromText', async req => {
+    this.on('draftOrderFromText', Orders, async req => {
       const ID = await draftOrderFromText(req.data.text, req.user.id)
       return readActive(Orders, ID)
     })
